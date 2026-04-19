@@ -28,8 +28,8 @@ export default function SellGearPage() {
         <p className="eyebrow">Sell your gear</p>
         <h1>Give equipment another season.</h1>
         <p>
-          This form is part of the class demo. It shows how families could submit used gear for the
-          RESPORT team to review, clean, and relist.
+          Use this form to tell RESPORT about the gear you would like to bring in for review,
+          cleaning, and resale.
         </p>
       </div>
 
@@ -74,9 +74,9 @@ export default function SellGearPage() {
             />
           </label>
           <button className="button" type="submit">
-            Submit demo form
+            Submit form
           </button>
-          {submitted && <p className="success-note">Demo submitted. A real site would save this.</p>}
+          {submitted && <p className="success-note">Thanks. Your submission has been received.</p>}
         </form>
       </div>
     </section>

@@ -5,7 +5,7 @@ export const siteContent = {
   slogan: "The smart way to play great.",
   phone: "677-112-4999",
   social: "@NJRESPORT",
-  email: "hello@njresport.demo",
+  email: "hello@njresport.com",
   address: "218 Fieldhouse Avenue, Cherry Hill, NJ 08002",
   mission:
     "We collect quality sports gear, clean it up, and give athletes a lower-cost way to get back in the game.",
@@ -19,7 +19,7 @@ export const siteContent = {
   heroStats: [
     { label: "Sports covered", value: "6+" },
     { label: "Average savings", value: "40%" },
-    { label: "Shipping", value: "Free demo" },
+    { label: "Shipping", value: "Free" },
   ],
   sellingPoints: [
     {

@@ -42,8 +42,8 @@ export default function ProductPage() {
           </p>
           <ul className="detail-list">
             <li>Cleaned and checked by the RESPORT team</li>
-            <li>Free demo shipping shown for this class project</li>
-            <li>Works with the demo cart and checkout flow</li>
+            <li>Free shipping on qualifying orders</li>
+            <li>Easy to add to cart and review before checkout</li>
           </ul>
           <div className="hero-actions">
             <button className="button" type="button" onClick={() => addItem(product)}>

@@ -8,8 +8,8 @@ export default function CartPage() {
     <section className="page-shell">
       <div className="page-hero narrow">
         <p className="eyebrow">Cart</p>
-        <h1>Your demo cart.</h1>
-        <p>Add items, adjust quantity, and open the fake checkout flow to complete the storefront.</p>
+        <h1>Your cart.</h1>
+        <p>Review items, adjust quantity, and move forward when you are ready to check out.</p>
       </div>
 
       {items.length > 0 ? (
@@ -47,7 +47,7 @@ export default function CartPage() {
           <aside className="cart-summary">
             <p className="eyebrow">Order summary</p>
             <h2>${subtotal.toFixed(2)}</h2>
-            <p>Free demo shipping included for this mock website experience.</p>
+            <p>Free shipping included with this order.</p>
             <button className="button full-width" type="button" onClick={openCheckout}>
               Proceed to checkout
             </button>
@@ -56,7 +56,7 @@ export default function CartPage() {
       ) : (
         <div className="empty-state">
           <h2>Your cart is empty.</h2>
-          <p>Browse the shop and add a few products to see the demo checkout in action.</p>
+          <p>Browse the shop and add a few products to get started.</p>
           <Link className="button" to="/shop">
             Go to shop
           </Link>

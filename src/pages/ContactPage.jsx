@@ -22,7 +22,7 @@ export default function ContactPage() {
       <div className="page-hero narrow">
         <p className="eyebrow">Contact</p>
         <h1>Questions about gear, sizing, or selling something back?</h1>
-        <p>Reach out through this demo contact page or use the brand details below.</p>
+        <p>Reach out through the contact form or use the brand details below.</p>
       </div>
 
       <div className="form-layout">
@@ -62,9 +62,9 @@ export default function ContactPage() {
             <textarea name="message" rows="6" value={form.message} required />
           </label>
           <button className="button" type="submit">
-            Send demo message
+            Send message
           </button>
-          {submitted && <p className="success-note">Demo sent. A real site would deliver this.</p>}
+          {submitted && <p className="success-note">Thanks. Your message has been sent.</p>}
         </form>
       </div>
     </section>

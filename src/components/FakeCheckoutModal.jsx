@@ -12,18 +12,18 @@ export default function FakeCheckoutModal({ isOpen, onClose, onConfirm, brand })
         aria-labelledby="checkout-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <p className="eyebrow">Demo checkout</p>
-        <h2 id="checkout-title">This is a class project store.</h2>
+        <p className="eyebrow">Checkout</p>
+        <h2 id="checkout-title">Order review</h2>
         <p>
-          {brand} is a demo website, so this checkout does not process a real purchase. It is
-          included to show how the shop experience would work.
+          Thanks for shopping with {brand}. Online checkout will be available soon. For now, please
+          contact the store to complete your order.
         </p>
         <div className="modal-actions">
           <button className="button ghost-button" type="button" onClick={onClose}>
             Keep browsing
           </button>
           <button className="button" type="button" onClick={onConfirm}>
-            Finish demo checkout
+            Close
           </button>
         </div>
       </div>

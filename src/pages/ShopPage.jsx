@@ -27,8 +27,8 @@ export default function ShopPage() {
         <p className="eyebrow">Shop</p>
         <h1>Search gear by sport, price, and fit for the season.</h1>
         <p>
-          This mock catalog is designed to feel like a real storefront, with filters, direct
-          product pages, and a demo cart experience.
+          Browse available gear by sport, compare options quickly, and move from product listings
+          to full item details in a few clicks.
         </p>
       </div>
 
@@ -69,7 +69,7 @@ export default function ShopPage() {
       ) : (
         <div className="empty-state">
           <h2>No gear matched that search.</h2>
-          <p>Try another sport or a shorter keyword to explore more items in the demo catalog.</p>
+          <p>Try another sport or a shorter keyword to explore more available items.</p>
         </div>
       )}
     </section>
