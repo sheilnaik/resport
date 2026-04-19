@@ -120,3 +120,13 @@ export const products = definitions.map(
 );
 
 export const sports = ["All sports", ...new Set(products.map((product) => product.sport))];
+
+export const sportSymbols = {
+  "All sports": "★",
+  Soccer: "⚽",
+  Baseball: "⚾",
+  Basketball: "🏀",
+  Football: "🏈",
+  Hockey: "🏒",
+  Cricket: "🏏",
+};

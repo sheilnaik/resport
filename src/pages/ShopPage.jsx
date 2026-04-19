@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import ProductCard from "../components/ProductCard";
-import { products, sports } from "../data/products";
+import { products, sports, sportSymbols } from "../data/products";
 
 export default function ShopPage() {
   const [query, setQuery] = useState("");
@@ -33,31 +33,51 @@ export default function ShopPage() {
       </div>
 
       <div className="shop-toolbar">
-        <label className="field">
+        <label className="field search-field">
           <span>Search products</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search cleats, bats, skates..."
-          />
+          <div className="search-input-wrap">
+            <span className="search-icon" aria-hidden="true">
+              ⌕
+            </span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search cleats, bats, skates..."
+            />
+          </div>
         </label>
 
-        <label className="field">
-          <span>Filter by sport</span>
-          <select value={sportFilter} onChange={(event) => setSportFilter(event.target.value)}>
-            {sports.map((sport) => (
-              <option key={sport} value={sport}>
-                {sport}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="field filter-field">
+          <span>Filter by sport symbol</span>
+          <div className="sport-filter-grid" role="group" aria-label="Filter by sport symbol">
+            {sports.map((sport) => {
+              const isActive = sportFilter === sport;
+
+              return (
+                <button
+                  key={sport}
+                  type="button"
+                  className={isActive ? "sport-filter active" : "sport-filter"}
+                  onClick={() => setSportFilter(sport)}
+                  aria-pressed={isActive}
+                >
+                  <span className="sport-filter-symbol" aria-hidden="true">
+                    {sportSymbols[sport]}
+                  </span>
+                  <span>{sport}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="results-bar">
         <p>{filteredProducts.length} items found</p>
-        <span>{sportFilter === "All sports" ? "All sports" : sportFilter}</span>
+        <span>
+          {sportSymbols[sportFilter]} {sportFilter}
+        </span>
       </div>
 
       {filteredProducts.length > 0 ? (

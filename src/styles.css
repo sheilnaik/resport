@@ -481,9 +481,8 @@ textarea {
 
 .shop-toolbar {
   display: grid;
-  grid-template-columns: 1.6fr 0.7fr;
-  gap: 1rem;
-  padding: 1rem;
+  gap: 1.15rem;
+  padding: 1.2rem;
   margin: 2rem 0 1rem;
 }
 
@@ -492,9 +491,21 @@ textarea {
   gap: 0.55rem;
 }
 
+.search-field {
+  max-width: 720px;
+}
+
+.filter-field {
+  gap: 0.8rem;
+}
+
 .field span {
   font-size: 0.92rem;
   color: var(--slate-700);
+}
+
+.search-input-wrap {
+  position: relative;
 }
 
 .field input,
@@ -505,6 +516,62 @@ textarea {
   border-radius: var(--radius-sm);
   border: 1px solid rgba(16, 33, 61, 0.12);
   background: var(--white);
+}
+
+.search-input-wrap input {
+  padding-left: 3rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--slate-500);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.sport-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, max-content));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.sport-filter {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-height: 88px;
+  padding: 0.8rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(16, 33, 61, 0.12);
+  background: var(--white);
+  color: var(--navy-900);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.sport-filter:hover {
+  transform: translateY(-2px);
+  border-color: rgba(214, 40, 57, 0.3);
+  box-shadow: 0 12px 24px rgba(8, 20, 38, 0.08);
+}
+
+.sport-filter.active {
+  background: rgba(214, 40, 57, 0.08);
+  border-color: rgba(214, 40, 57, 0.45);
+  color: var(--red-500);
+}
+
+.sport-filter-symbol {
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .results-bar {
@@ -721,7 +788,8 @@ textarea {
   .shop-toolbar,
   .product-grid,
   .two-column,
-  .cart-item {
+  .cart-item,
+  .sport-filter-grid {
     grid-template-columns: 1fr;
   }
 
