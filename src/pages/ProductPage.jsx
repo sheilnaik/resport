@@ -29,7 +29,7 @@ export default function ProductPage() {
     <section className="page-shell">
       <div className="product-detail">
         <div className="product-detail-image">
-          <img src={product.image} alt={product.name} />
+          <img src={product.detailImage ?? product.image} alt={product.name} />
         </div>
         <div className="product-detail-copy">
           <p className="eyebrow">{product.sport}</p>

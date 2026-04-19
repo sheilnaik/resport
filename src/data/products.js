@@ -1,4 +1,27 @@
 import { createMockProductImage } from "../utils/mockImage";
+import baseballBatImage from "../../product-images/baseball-bat.png";
+import baseballGloveImage from "../../product-images/baseball-glove.png";
+import basketballImage from "../../product-images/basketball.png";
+import basketballShoesImage from "../../product-images/basketball-shoes.png";
+import cleatsImage from "../../product-images/cleats.png";
+import cricketBatImage from "../../product-images/cricket-bat.png";
+import footballHelmetImage from "../../product-images/football-helmet.png";
+import hockeySkatesImage from "../../product-images/hockey-skates.png";
+import hockeyStickImage from "../../product-images/hockey-stick.png";
+import shinGuardsImage from "../../product-images/shin-guards.png";
+
+const detailImages = {
+  "tempo-cleats": cleatsImage,
+  "diamond-bat": baseballBatImage,
+  "street-dribble": basketballImage,
+  "gridiron-helmet": footballHelmetImage,
+  "ice-lane-skates": hockeySkatesImage,
+  "village-cricket": cricketBatImage,
+  "sideline-shin-guards": shinGuardsImage,
+  "power-swing-glove": baseballGloveImage,
+  "halfcourt-hoops": basketballShoesImage,
+  "breakaway-stick": hockeyStickImage,
+};
 
 const definitions = [
   [
@@ -116,6 +139,7 @@ export const products = definitions.map(
     description,
     tags: [sport.toLowerCase(), condition.toLowerCase(), "affordable", "cleaned"],
     image: createMockProductImage({ name, sport, accent, symbol }),
+    detailImage: detailImages[slug],
   }),
 );
 

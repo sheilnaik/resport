@@ -12,7 +12,7 @@ export default function HomePage() {
         <div className="hero-copy">
           <p className="eyebrow">Affordable. Cleaned. Ready to play.</p>
           <img className="hero-logo" src={siteContent.logo} alt="RESPORT logo" />
-          <h1>{siteContent.brand}</h1>
+          <h1 className="hero-title">{siteContent.brand}</h1>
           <p className="hero-tagline">{siteContent.slogan}</p>
           <p className="hero-body">{siteContent.mission}</p>
           <div className="hero-actions">

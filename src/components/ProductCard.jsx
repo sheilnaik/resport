@@ -7,7 +7,7 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <Link to={`/product/${product.slug}`} className="product-image-wrap">
-        <img src={product.image} alt={product.name} />
+        <img src={product.detailImage ?? product.image} alt={product.name} />
       </Link>
       <div className="product-copy">
         <p className="product-sport">{product.sport}</p>

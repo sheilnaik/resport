@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { products } from "../data/products";
 
 export default function CartPage() {
   const { items, subtotal, removeItem, updateQuantity, openCheckout } = useCart();
@@ -15,33 +16,40 @@ export default function CartPage() {
       {items.length > 0 ? (
         <div className="cart-layout">
           <div className="cart-list">
-            {items.map((item) => (
-              <article key={item.id} className="cart-item">
-                <img src={item.image} alt={item.name} />
-                <div>
-                  <p className="product-sport">{item.sport}</p>
-                  <h2>{item.name}</h2>
-                  <p>{item.condition}</p>
-                </div>
-                <label className="field compact-field">
-                  <span>Qty</span>
-                  <input
-                    type="number"
-                    min="1"
-                    value={item.quantity}
-                    onChange={(event) => updateQuantity(item.id, Number(event.target.value))}
-                  />
-                </label>
-                <strong>${item.price * item.quantity}</strong>
-                <button
-                  className="inline-button"
-                  type="button"
-                  onClick={() => removeItem(item.id)}
-                >
-                  Remove
-                </button>
-              </article>
-            ))}
+            {items.map((item) => {
+              const catalogProduct =
+                products.find((product) => product.id === item.id) ??
+                products.find((product) => product.slug === item.slug);
+              const itemImage = catalogProduct?.detailImage ?? item.detailImage ?? item.image;
+
+              return (
+                <article key={item.id} className="cart-item">
+                  <img src={itemImage} alt={item.name} />
+                  <div>
+                    <p className="product-sport">{item.sport}</p>
+                    <h2>{item.name}</h2>
+                    <p>{item.condition}</p>
+                  </div>
+                  <label className="field compact-field">
+                    <span>Qty</span>
+                    <input
+                      type="number"
+                      min="1"
+                      value={item.quantity}
+                      onChange={(event) => updateQuantity(item.id, Number(event.target.value))}
+                    />
+                  </label>
+                  <strong>${item.price * item.quantity}</strong>
+                  <button
+                    className="inline-button"
+                    type="button"
+                    onClick={() => removeItem(item.id)}
+                  >
+                    Remove
+                  </button>
+                </article>
+              );
+            })}
           </div>
 
           <aside className="cart-summary">
